@@ -1,0 +1,10 @@
+.git
+**/.git
+**/node_modules
+**/dist
+**/build
+**/.gradle
+**/.env
+youngly-backend/src/main/resources/application.properties
+youngly-backend/src/main/resources/application-secret.properties
+youngly-backend/src/main/resources/application-prod.properties

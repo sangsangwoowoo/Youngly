@@ -87,6 +87,8 @@ WAR 파일이 생성되면 로컬 서버 또는 톰캣에 배포할 수 있습�
 
 배포된 서버는 보통 Spring MVC 백엔드 API를 제공하며, Swagger UI가 활성화된 환경에서는 API 문서를 확인할 수 있습니다.
 
+AWS EC2 한 대에서 Docker Compose로 프론트엔드·백엔드·MySQL을 실행하는 데모 배포 절차는 [AWS 데모 배포 안내](./deploy/aws/README.md)를 참고하세요. AWS Free Tier는 계정과 서비스에 따라 기간·사용량 제한이 있습니다.
+
 ## 프론트엔드 실행
 
 ```bash
