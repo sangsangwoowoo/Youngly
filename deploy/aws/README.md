@@ -66,6 +66,21 @@ docker compose --env-file .env -f compose.yaml logs --tail=100 backend
 docker compose --env-file .env -f compose.yaml logs --tail=100
 ```
 
+## 테스트 계좌 연결 (선택)
+
+배포 DB에는 목업 계좌가 자동으로 들어가지 않습니다. 테스트 계좌 `younglytest06c1bb90`에 가상의 입출금·연금 계좌를 연결하려면 EC2에서 저장소를 갱신한 뒤 아래 SQL을 한 번 실행하세요. 이 스크립트는 해당 테스트 계정의 이름과 생년월일을 목업 데이터와 일치시키고, 가상의 KB 계좌 두 개만 추가합니다. 전체 `data.sql`은 가져오지 않습니다.
+
+```bash
+cd Youngly/deploy/aws
+git pull
+set -a
+. ./.env
+set +a
+docker compose --env-file .env -f compose.yaml exec -T db mysql -u root -p"$MYSQL_ROOT_PASSWORD" "$DB_NAME" < mock-account-seed.sql
+```
+
+실행 후 로그인 화면을 새로고침하면 온보딩의 대표 입출금 통장 목록에 목업 계좌가 나타납니다. 이 계좌는 테스트 데이터이며 실제 금융기관 계좌와 연결되지 않습니다. `mysql_data` 볼륨은 유지하세요.
+
 `docker compose down`은 컨테이너를 멈추지만 named volume은 유지합니다. `down -v`는 DB와 업로드 파일을 삭제하므로 실행하지 마세요. EC2 종료·삭제 전에는 DB 및 업로드 파일을 별도로 백업하세요.
 
 ## 자주 확인할 항목
