@@ -3,6 +3,32 @@
 
 START TRANSACTION;
 
+INSERT IGNORE INTO interests (
+    interest_id,
+    interest_name,
+    is_investment
+) VALUES
+    (1, 'IT/테크', TRUE),
+    (2, '금융', TRUE),
+    (3, '헬스케어/바이오', TRUE),
+    (4, '에너지/친환경', TRUE),
+    (5, '소비재/유통', TRUE),
+    (6, '부동산/리츠', TRUE),
+    (7, '자동차/모빌리티', TRUE),
+    (8, '엔터테인먼트/미디어', TRUE),
+    (9, '반도체', TRUE),
+    (10, '해당 없음', TRUE),
+    (11, '여행', FALSE),
+    (12, '운동/피트니스', FALSE),
+    (13, '게임', FALSE),
+    (14, '독서', FALSE),
+    (15, '반려동물', FALSE),
+    (16, '요리/맛집', FALSE),
+    (17, '뷰티/패션', FALSE),
+    (18, '자기계발', FALSE),
+    (19, '음악/공연', FALSE),
+    (20, '재테크/경제', FALSE);
+
 INSERT INTO kb_accounts (
     kb_account_id,
     account_type,
